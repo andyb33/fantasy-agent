@@ -1,9 +1,7 @@
 name: Fantasy Agent
 
 on:
-  # Every 15 minutes.
-  schedule:
-    - cron: "*/15 * * * *"
+  # Automatic runs stopped at Andy's request.
   workflow_dispatch:
     inputs:
       force:
@@ -24,6 +22,7 @@ concurrency:
 
 jobs:
   check:
+    if: ${{ false }} # Paused at Andy's request; prevents manual execution too.
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
